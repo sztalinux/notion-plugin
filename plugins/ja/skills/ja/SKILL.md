@@ -107,7 +107,8 @@ zapisuj wprost według pól „Gdzie” i „Jak zapisać” w bazie Obszary.
 11. **Notion niedostępny w tym kanale → Skrzynka, nie odmowa.** Gdy w rozmowie nie ma narzędzi Notion (konektor wyłączony),
     zapisy idą do dokumentu Claude „📥 Skrzynka” według `wpisy/references/skrzynka.md` (treść dosłownie + „Zrobić” słowami,
     bez pól Notion – strukturę baz zna tylko Mac);
-    przebieg godzinowy na Macu przenosi je do Notion. Odczyty: Baza wiedzy z indeksu, Notatnik i zadania z migawki
+    przebieg godzinowy na Macu przenosi je do Notion. Skrzynka jest na jednym koncie Claude (tym bez Notion) – gdy w rozmowie
+    nie ma także jej, nie zakładaj nowej (`skrzynka.md`, „Gdzie”). Odczyty: Baza wiedzy z indeksu, Notatnik i zadania z migawki
     (`dom-budowa`, `wiedza/references/indeks.md`, sekcja czatu); czego nie da się odczytać – napisz wprost.
 
 ## Domknięcie rozmowy

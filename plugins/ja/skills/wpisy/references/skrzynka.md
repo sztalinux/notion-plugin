@@ -6,8 +6,11 @@ Skrzynki, a przebieg godzinowy na Macu przeniesie wpis do Notion (zwykle w ciąg
 z indeksu, Notatnik i zadania z migawki (`dom-budowa`: `wiedza/references/indeks.md`, sekcja czatu).
 
 **Gdzie:** dokument Claude **„📥 Skrzynka”** (Claude Docs). Link stoi na stronie Notion „🔑 Asystent – dostęp” i w pliku
-„🔑 Dostęp asystenta” w wiedzy projektu „Dom”; bez linku – lista artefaktów (tytuł „📥 Skrzynka”); brak dokumentu → utwórz
-nowy o tej nazwie z nagłówkami „## Nowe” i „## Przetworzone” (Mac czyta wszystkie dokumenty o tym tytule).
+„🔑 Dostęp asystenta” w wiedzy projektu „Dom”; bez linku – lista artefaktów (tytuł „📥 Skrzynka”). Skrzynka należy do
+jednego konta Claude – tego, na którym Notion jest zablokowany – i Mac czyta tylko dokumenty tego konta. **Brak dokumentu
+→ nie zakładaj nowego** (na innym koncie nikt by go nie przeczytał i wpis by przepadł): powiedz wprost, że w tej rozmowie
+nie ma ani Notion, ani Skrzynki, i podaj treść gotową do wklejenia do „📝 Wpisów” w aplikacji Notion; na koncie, które
+ma mieć Notion, dodaj jedną linią: „podłącz konektor Notion w ustawieniach Claude”.
 
 ## Zapis (czat na telefonie)
 

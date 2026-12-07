@@ -35,7 +35,7 @@ Gdzie co jest opisane:
 9. **Zdjęcia oglądaj tylko w trzech sytuacjach**: luźne pliki bez folderu, których nie da się przypisać po dniu;
    kontrola ujęć przed zakryciem (miara, ostrość, komplet); wyszukiwanie na prośbę. Najwyżej 10 zdjęć na przebieg.
 10. **Pierwsze uruchomienie każdego nowego polecenia – na sucho**: plan ruchów do zatwierdzenia przez inwestora; dopiero
-    po „ok” wykonanie. Przegląd nocny (bez inwestora): pierwszy plan na sucho do „ok”, potem sam wykonuje tylko pewne
+    po „ok” wykonanie. Nocny krok zdjęć (bez inwestora): pierwszy plan na sucho do „ok”, potem sam wykonuje tylko pewne
     ruchy zdjęć (sekcja 8, „Przebieg nocny”; decyzja inwestora 26.11.2026).
 
 ## 2. Układ na Dysku (`Mój dysk/Dom`) i na Macu
@@ -140,7 +140,7 @@ brak → paczka. Czat i telefon bez konektora nie czytają dokumentów z Dysku �
 | Claude Code z folderem budowy | tak – plan, zatwierdzenie, ruchy konektorem lub skryptem | tak (z odczytem pliku) | tak (`kopia.py`) | tak |
 | Czat / telefon z konektorem Dysku | tylko plan słowami i ruchy po „ok” inwestora; bez skryptu reguły z sekcji 3 stosujesz ręcznie, ruchy wpisujesz do komunikatu 🔔 „do zapisania w dzienniku ruchów” | tak, bez wydatku | nie | tak |
 | Czat bez konektora | nie – powiedz, gdzie wgrać (sekcja 9) | nie | nie | nie |
-| Przebieg bez inwestora (automat launchd na Macu; konektor Dysku jest – T9, 26.11.2026) | przegląd nocny: pewne ruchy zdjęć i duplikatów po zgodzie (sekcja 8, „Przebieg nocny”); szybki i tygodniowy – nie (tygodniowy: liczba w `_nowe`) | nie – czeka w `_nowe`, linia w 🔔 `zdjecia` | `kopia.py stan --cicho` (sama informacja) | tak (ślad po ruchach) |
+| Przebieg bez inwestora (automat launchd na Macu) | osobny krok przed przeglądem nocnym, na koncie z konektorem Dysku: pewne ruchy zdjęć i duplikatów po zgodzie (sekcja 8, „Przebieg nocny”); pozostałe przebiegi konektora nie mają – nie (tygodniowy: liczba z `.dom/zdjecia/nocny-wynik.json`) | nie – czeka w `_nowe`, linia w 🔔 `zdjecia` | `kopia.py stan --cicho` (sama informacja) | tak (ślad po ruchach) |
 | Inne AI | tylko odczyt reguł i podpowiedź, gdzie wgrać | nie | nie | nie |
 
 ## 7. Kopia dokumentów Mac → Dysk – `tools/kopia.py`
@@ -207,8 +207,10 @@ od razu. Brak `kroki.json` → zbuduj go (sekcja 3); bez kroków plan zostawia w
 6. `python3 tools/zdjecia.py slad <plan>` → ślad w Dzienniku budowy (sekcja 10, `dziennik` E).
 7. Pytania z planu → jeden komunikat 🔔 z kluczem `zdjecia` (aktualizowany, nie powielany).
 
-**Przebieg nocny** (przegląd wieczorny bez inwestora – `budowa/references/wieczorem.md`, krok 1). Przebieg ma konektor
-Dysku i zapis plików tylko w `.dom/zdjecia/`; nigdy `trash_file`, `share_file`, `copy_file`, `download_file_content`
+**Przebieg nocny** (osobny krok automatu przed przeglądem nocnym, bez inwestora). Konektor Dysku ma tylko drugie konto
+Claude (`CLAUDE.md`, „Dwa konta Claude”), więc skrypt automatów uruchamia ten krok na nim; przegląd nocny i pozostałe
+przebiegi zdjęć nie rozkładają (`budowa/references/wieczorem.md`, krok 1). Krok ma konektor Dysku, Notion i zapis plików
+tylko w `.dom/zdjecia/`; nigdy `trash_file`, `share_file`, `copy_file`, `download_file_content`
 (zdjęć nie oglądasz – zasada 9 tylko z inwestorem), `zdjecia.py rozloz` ani `cofnij`.
 1. `python3 tools/zdjecia.py stan` – blokada (skrypt albo konektor) → pomiń do następnej nocy, bez komunikatu.
 2. Lista `_nowe` jak w kroku 2 wyżej; pusto → koniec. Odśwież `kroki.json` (sekcja 3), zapisz listę, potem
@@ -224,7 +226,8 @@ Dysku i zapis plików tylko w `.dom/zdjecia/`; nigdy `trash_file`, `share_file`,
 5. `"ruchy": true` → pewne ruchy konektorem jak w kroku 4 wyżej, potem
    `python3 tools/zdjecia.py zapisz-ruchy <plan> --kto automat --tylko <id wykonanych>` i `python3 tools/zdjecia.py slad <plan>`
    (krok 5–6). Błąd konektora → zatrzymaj się (zasada 7), wykonane zapisz, 🔔 `zdjecia`. Nic nie wykonano → `odblokuj`.
-6. Do przeglądu dnia jedna linia: „zdjęcia: rozłożono n (<kroki>), w `_nowe` czeka m” (oba zera → nic). „Cofnij ostatnie
+6. Odpowiedz jedną linią: „zdjęcia: rozłożono n (<kroki>), w `_nowe` czeka m” (oba zera → „zdjęcia: nic nowego”) – automat
+   przekazuje ją przeglądowi nocnemu i zapisuje w `.dom/zdjecia/nocny-wynik.json` (czyta ją przegląd tygodnia). „Cofnij ostatnie
    rozłożenie” działa jak przy sesji (`--kto automat` w dzienniku ruchów).
 
 **„wgrałem fakturę”** – jak wyżej (folder „faktura …” w `_nowe` albo luzem), potem odczyt i nazwa wg sekcji 4; bez
@@ -316,6 +319,7 @@ z dowiązaniami.
 
 Testy na żywo (specyfikacja POM-1, sekcja 10): T1 zapis konektorem – zaliczony 10.11.2026. T2/T3 (aplikacja Dysku,
 dostęp automatu) – czekają na działającą aplikację. T9 (przebieg bez inwestora ma konektor Dysku) – zaliczony 26.11.2026
-(odczyt `_nowe` przez `claude -p`; przenoszenie w przebiegu – pierwszy nocny po zgodzie). T4–T8 – przy pierwszych zdjęciach.
+(odczyt `_nowe` przez `claude -p`; przenoszenie w przebiegu – pierwszy nocny po zgodzie); od 7.12.2026 konektor Dysku ma
+tylko drugie konto Claude – osobny krok automatu na tym koncie, próba na żywo 7.12.2026 (plan na sucho, blok 🔔). T4–T8 – przy pierwszych zdjęciach.
 Kryteria odbioru (20 zdjęć trzema sposobami, faktura, zmieniony PDF, próba bez aplikacji, kontrola Dysku, liczby plików)
 – przy pierwszym dniu z dużą liczbą zdjęć, z inwestorem.

@@ -22,6 +22,24 @@ Polecenia w trakcie sesji (działają tak samo jak dawne pozycje listy): „wdr�
 (`python3 tools/wiedza.py sync --publikuj --cicho`), „posortuj dokumenty” (`python3 tools/dokumenty.py`, procedura `dokumenty`), „stan kopii”
 (`tools/zdjecia.py stan`, `tools/kopia.py stan`, `tools/kopie.py stan`) i „rozłóż zdjęcia” (`dziennik`, `references/zdjecia-i-kopia.md`).
 
+### Dwa konta Claude: gdzie są konektory Google
+
+Sesje i automaty działają domyślnie na koncie **bez konektorów Google** (duży limit: praca nad harnessem, analizy, Notion
+przez lokalny serwer MCP). Konektory Google (Dysk, Arkusze, Dokumenty, Gmail, Kalendarz) ma tylko drugi profil – w terminalu
+`claude-dom` (osobne logowanie, mały limit; pamięć i procedury z repo są wspólne).
+
+- **Rozpoznanie:** w sesji są narzędzia konektora Google → profil z konektorami; nie ma → konto domyślne.
+- **Zadanie wymaga konektora Google, a sesja go nie ma:** nie szukaj obejścia i nie proś o podłączenie konektora. Zrób
+  wszystko, co się da bez niego (droga zapasowa z tabeli „Konektory i drogi zapasowe” w `README.md`, jeśli nie obniża
+  jakości), a brakujący krok podaj jako jedno gotowe polecenie do wklejenia w `claude-dom`: co odczytać albo zapisać i gdzie
+  zostawić wynik (plik w folderze budowy albo miejsce w Notion). Resztę zrób z tego wyniku.
+- **Sesja w profilu z konektorami:** zrób krok z konektorem i zapisz wynik (Notion, folder budowy, `.dom/`). Limit jest
+  mały – długą analizę, rozwój harnessu i przeglądy zostaw sesji domyślnej i powiedz to jedną linią. Nie ma tu narzędzi
+  pracy zawodowej i nie dodawaj ich: sprawy pracy zostają na koncie domyślnym.
+- **Nic nie zostaje „w rozmowie na drugim koncie”:** ustalenie trafia do Notion albo do pliku, zanim skończysz.
+- **Automaty:** wszystkie przebiegi idą na koncie domyślnym; profil z konektorami obsługuje wyłącznie nocny krok zdjęć
+  (`plugins/dom-budowa/skills/dziennik/references/zdjecia-i-kopia.md`, sekcja 8, „Przebieg nocny”).
+
 ### Zasady pracy w repo
 
 0. Przed pierwszym commitem w sesji (jeśli `git config core.hooksPath` nie zwraca `.githooks`): `git config core.hooksPath .githooks`

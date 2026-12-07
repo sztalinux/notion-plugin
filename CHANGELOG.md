@@ -4,6 +4,24 @@ Od 15.10.2026 repo ma dwa pluginy – nagłówek wpisu: `## <plugin> [wersja] �
 Starsze wpisy `## [wersja]` dotyczą `dom-budowa`. Wersjonowanie semver osobno dla każdego pluginu:
 PATCH = poprawka treści, MINOR = nowa procedura/pole, MAJOR = zmiana struktury danych.
 
+## ja [1.28.3] – 2026-12-07
+
+- **Dwa konta Claude** (`CLAUDE.md`, nowa sekcja): sesje i automaty idą na koncie domyślnym, konektory Google ma tylko
+  drugi profil (`claude-dom`). Zadanie wymaga konektora, a sesja go nie ma → asystent robi resztę i podaje jedno gotowe
+  polecenie do wklejenia w `claude-dom`; ustalenia zawsze trafiają do Notion albo pliku. README: wiersz w „Konektory
+  i drogi zapasowe”, schemat.
+- **Skrzynka tylko na koncie bez Notion** (`wpisy/references/skrzynka.md`, `ja` zasada 11): czat nie zakłada nowej
+  Skrzynki, gdy jej nie widzi – na innym koncie nikt by jej nie przeczytał; podaje treść do wklejenia do „📝 Wpisów”.
+- Przegląd tygodnia: liczba plików w `Zdjęcia/_nowe` z ostatniego nocnego kroku zdjęć (`.dom/zdjecia/nocny-wynik.json`).
+
+## dom-budowa [3.22.2] – 2026-12-07
+
+- **Zdjęcia nocą na drugim koncie Claude**: konektor Dysku ma tylko drugie konto, więc `Zdjęcia/_nowe` rozkłada osobny,
+  krótki krok automatu na tym koncie przed przeglądem nocnym (te same reguły i zgoda „ok”); przegląd nocny dostaje jego
+  wynik w poleceniu i sam zdjęć nie rozkłada (`zdjecia-i-kopia.md`, 1, 6, 8, 12; `budowa/references/wieczorem.md`, krok 1).
+  Automat Maca: `krok_zdjecia` w `przeglad.py` (repo automatów) – bez drugiego konta przebiegi działają jak dotąd,
+  zdjęcia czekają w `_nowe`.
+
 ## ja [1.28.2] – 2026-11-26
 
 - Mapa Notion: widok TASKS „⏰ Tydzień – z deadline” w zakładce 📅 Dziś i tydzień na ✅ Zadania (tydzień, tylko Deadline ☑).

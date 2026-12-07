@@ -61,10 +61,12 @@ Claude Code (komputer; na starcie linia stanu, bez pytań) ◄──┘
                                                                │ ręczne odświeżenie pluginów (claude-ai-projekt.md)
 claude.ai (telefon, czat, Cowork) ◄── pluginy ja + dom-budowa ─┘   (każda rozmowa, bez projektu)
    ├─ projekt „Dom” – tylko kontener dokumentów budowy (wgrywasz paczkę ręcznie, opcjonalnie)
-   └─ bez Notion (blokada organizacji) → zapisy do „📥 Skrzynki” (Claude Docs)
+   ├─ konto bez Notion (blokada organizacji) → zapisy do „📥 Skrzynki” (Claude Docs)
+   └─ konto z konektorem Notion → zapisy wprost do Notion (Skrzynka niepotrzebna)
 
 Mac (launchd, `AI/automaty/przeglad.py`, poza repo) ── co godzinę 8–22, w nocy (2:00), w niedzielę:
    ├─ `claude -p` + MCP Notion: Skrzynka i 📓 Dziennik → Notion (przegląd dnia, tygodnia)
+   ├─ w nocy przed przeglądem: krok zdjęć – osobny `claude -p` na drugim koncie (jedyne z konektorem Dysku)
    ├─ po przebiegu `tools/wydatki.py`: kolejka „💸 Wydatki → arkusz” → arkusz Google „Kosztorys budowy”
    ├─ po przebiegu `tools/budzet/arkusz_budzetu.py`: wydatki z wpisów → arkusz Google „Budżet domowy” (w nocy kontrola wpis ↔ wiersz)
    └─ problem, który trwa (przebieg nieudany lub nieuruchomiony, logowanie MCP, błąd skryptu) → `stan.json` →
@@ -81,11 +83,12 @@ z ⚠ i inwestor o tym wie.
 | Notion MCP (Claude Code, przebiegi `claude -p` na Macu) | przetwarzanie Dziennika, zapisy do Notion | ⚠ brak pełnego zapasu: wpisy czekają we „Wpisach” i Skrzynce (nic nie ginie), przebieg kończy się kodem 2 „NOTION: brak logowania” (problem czeka w `stan.json`; po zalogowaniu pierwszy udany przebieg zostawia tylko ślad „ustąpiło” w „Przetworzone” Dziennika, bez bloku 🔔 – w trakcie widać go wyłącznie w logu; brak wykryty w samym przebiegu – blok 🔔 do następnego przebiegu); skrypty z tokenem (indeks wiedzy, migawka, wydatki → arkusz) działają dalej |
 | Notion na claude.ai | zablokowany przez organizację | Skrzynka, migawka i indeks wiedzy (`budowa`, zasada 13) |
 | Claude Docs („📥 Skrzynka”) | zapisy z telefonu bez Notion | wpis wprost w „📝 Wpisach” (pod 📓 Dziennikiem) w aplikacji Notion |
-| Google Sheets / Drive + strona decyzji (artefakt, procedura `budzet`) | budżet domowy: odczyt Transakcji, zapis wierszy, decyzje inwestora | wynik `przenies.py` (`miesiace/RRRR-MM-zapis.json`) wkleja się ręcznie; decyzje można podać w czacie zamiast na stronie |
+| Google Sheets / Drive (tylko profil `claude-dom`) + strona decyzji (artefakt, procedura `budzet`) | budżet domowy: odczyt Transakcji, zapis wierszy, decyzje inwestora | wynik `przenies.py` (`miesiace/RRRR-MM-zapis.json`) wkleja się ręcznie; decyzje można podać w czacie zamiast na stronie |
 | Notion MCP – zdjęcie paragonu we „📝 Wpisach” (`tools/budzet/paragon.py pobierz`, procedura `budzet`) | pobranie zdjęcia paragonu do `.dom/budzet/paragony/` i rozpisanie w przebiegu | sesja Claude Code: inwestor wkleja zdjęcie w rozmowę, rozpisanie tym samym `paragon.py rozpisz`; przebieg zostawia 🔔 |
 | Apps Script arkusza „Budżet domowy” (`tools/budzet/arkusz_budzetu.py`) | wydatki z wpisów od razu w Transakcjach, przypięcie płatności z wyciągu | wpisy czekają w pliku miesiąca; zamknięcie miesiąca dopisuje brakujące wiersze po ID, przypięcia – konektorem albo ręcznie (`docs/budzet-arkusz.md`, 4) |
-| Google Sheets / Drive | liczby z żywego arkusza, zmiany układu, nowy etap kosztorysu w sesji (`koszty` C.7) | kopia `Kosztorys_google.json` (Apps Script z sekretem), eksport od inwestora, `wydatki.py migruj` (`docs/wydatki-arkusz.md`; nowy etap – operacja `wstaw`); nowa pozycja w istniejącym etapie nie zależy od konektora (Apps Script) |
-| Google Drive (zdjęcia, dokumenty z telefonu, kopia) | rozkładanie `Zdjęcia/_nowe` (sesja i przegląd nocny na Macu), odczyt dokumentów z Dysku na czacie | skrypt lokalnie (z aplikacją Dysku albo po pobraniu `_nowe` / AirDropie), kopia paczką przez przeglądarkę, „prośba o dokument” jak dotąd; wgrywanie z telefonu działa zawsze (`plugins/dom-budowa/skills/dziennik/references/zdjecia-i-kopia.md`, 5) |
+| Drugie konto Claude z konektorami Google (profil `claude-dom`; `CLAUDE.md`, „Dwa konta Claude”) | Dysk, Arkusze, Dokumenty, Gmail i Kalendarz w sesji; nocny krok zdjęć | sesje i wszystkie przebiegi działają na koncie domyślnym bez niego; arkusze i Dysk – drogi zapasowe z wierszy niżej, zdjęcia czekają w `_nowe`; wylogowanie albo rozłączony konektor → 🔔 (`claude-logowanie-google`, `dysk-konto`) |
+| Google Sheets / Drive (tylko profil `claude-dom`) | liczby z żywego arkusza, zmiany układu, nowy etap kosztorysu w sesji (`koszty` C.7) | kopia `Kosztorys_google.json` (Apps Script z sekretem), eksport od inwestora, `wydatki.py migruj` (`docs/wydatki-arkusz.md`; nowy etap – operacja `wstaw`); nowa pozycja w istniejącym etapie nie zależy od konektora (Apps Script) |
+| Google Drive (zdjęcia, dokumenty z telefonu, kopia; tylko profil `claude-dom`) | rozkładanie `Zdjęcia/_nowe` (sesja `claude-dom` i nocny krok zdjęć na Macu), odczyt dokumentów z Dysku na czacie | skrypt lokalnie (z aplikacją Dysku albo po pobraniu `_nowe` / AirDropie), kopia paczką przez przeglądarkę, „prośba o dokument” jak dotąd; wgrywanie z telefonu działa zawsze (`plugins/dom-budowa/skills/dziennik/references/zdjecia-i-kopia.md`, 5) |
 | Notion – „📘 Książka domu” (procedura `ksiazka-domu`) | rozdziały etapów, „gdzie co biegnie” | szkic rozdziału jako Markdown w folderze budowy (`Książka domu/`), punkty z telefonu przez Skrzynkę; ostatni eksport PDF i zdjęcia na Dysku działają bez Notion i bez asystenta |
 | Atlassian MCP (Jira, przebiegi na Macu – zakładka 💼 planu dnia) | zgłoszenia przypisane do inwestora, zmiany od wczoraj | commity i PR-y ze skryptu lokalnego (`.dom/praca/dzien.json`) i lista WORK – plan pracy bez statusów Jiry, w 📊 linia „Jira – brak odczytu” |
 | Blender MCP (model 3D, procedura `model-3d`) | przebudowa modelu w otwartym Blenderze, zrzuty widoku na żywo | Blender bez okna: `Blender -b -P narzedzia/buduj.py -- --zapisz` i `narzedzia/rendery.py` w folderze modelu – ten sam model (suma kontrolna w `model/raport.json`), podgląd jako obrazy w `podglad/`; bez Blendera w ogóle zostaje kontrola danych `narzedzia/sprawdz.py` i zapisany plik sceny |
@@ -199,7 +202,9 @@ poza repo. W Claude Code na Macu – lokalnie skrypt `pytania.py` z katalogu aut
    MCP Notion (`claude mcp add --transport http --scope user notion https://mcp.notion.com/mcp`, logowanie `/mcp`) –
    instalacja i godziny: README w katalogu automatów (`AI/automaty/`, poza repo). Konektor Notion na claude.ai jest
    zablokowany przez organizację, dlatego zaplanowane zadania na claude.ai nie są używane; zapisy z telefonu idą przez
-   dokument Claude „📥 Skrzynka” (plugin `ja`, `wpisy/references/skrzynka.md`). Kosztorys: `docs/wydatki-arkusz.md`, sekcja 7.
+   dokument Claude „📥 Skrzynka” (plugin `ja`, `wpisy/references/skrzynka.md`). Konektory Google ma tylko drugie konto
+   Claude – osobny profil Claude Code (`CLAUDE_CONFIG_DIR`, alias `claude-dom`, katalog `projects` dowiązany do
+   domyślnego, ten sam serwer `notion`); zasady: `CLAUDE.md`, „Dwa konta Claude”. Kosztorys: `docs/wydatki-arkusz.md`, sekcja 7.
    Nocą (bez inwestora) harness i opisy sprawdza pętla samonaprawy z katalogu `AI/samonaprawa/` (poza repo, opis w jej
    README): poprawki pewne idą przez gałęzie `noc/…` i recenzję, reszta czeka w raporcie kampanii w `.dom/noc/<data>/`.
 6. claude.ai → projekt „Dom” (tylko dokumenty budowy):
