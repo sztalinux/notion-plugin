@@ -14,7 +14,11 @@ Asystent wykonuje to co noc, co godzinę albo co tydzień, pamięta, co już zna
 2. Tytuł i treść strony – własnymi słowami: co zrobić, gdzie szukać, kiedy wynik jest wart zgłoszenia.
 3. Opcjonalnie: „Jak często” (puste = co noc) i „Do kiedy” (po tej dacie zlecenie zamyka się samo).
 
-Reszty nie wypełniasz. To samo zrobi asystent w rozmowie: „dodaj zlecenie: co noc szukaj…”.
+Reszty nie wypełniasz. To samo zrobi asystent w rozmowie („dodaj zlecenie: co noc szukaj…”) albo z wpisu w Dzienniku,
+we „📝 Wpisach” i w Skrzynce z telefonu: „co noc szukaj…”, „pilnuj ceny…”, „daj znać, gdy…”. Wpis zakłada zlecenie w
+ciągu godziny; pierwsze sprawdzenie robi najbliższa noc. Tak samo działa dopisek („do zlecenia o … dodaj …”),
+„wstrzymaj / zakończ zlecenie o …” i „zlecenia przeczytane”. Rozpoznawanie ustawiasz w „🧭 Obszary Dziennika”
+(wiersz „Zlecenie cykliczne”).
 
 ## Co się dzieje potem
 

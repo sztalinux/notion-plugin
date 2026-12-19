@@ -57,8 +57,9 @@ Puste Status i „Jak często” uzupełnij przy pierwszym zapisie (Aktywne, Co 
 
 ## C. Zwykły przebieg
 
-1. Przeczytaj stronę (jeden odczyt). Odpowiedzi pod „❓ Pytania” i poprawki inwestora w „🧭 Jak to robię” są wiążące:
-   zastosuj, ustalenie przenieś do „🧭”, pytanie usuń.
+1. Przeczytaj stronę (jeden odczyt). Odpowiedzi pod „❓ Pytania”, poprawki inwestora w „🧭 Jak to robię” i to, co
+   dopisał w swoim tekście nad linią `---` (także dopiski z Dziennika – sekcja G), są wiążące: zastosuj, ustalenie
+   przenieś do „🧭”, pytanie usuń.
 2. Wykonaj zlecenie według „🧭”, zaczynając od źródeł oznaczonych jako działające. Budżet odczytów sieci na zlecenie:
    nocny i ręczny do 15, rozruch do 25, godzinowy do 6. Źródło nie odpowiada albo blokuje → odnotuj, nie ponawiaj w kółko.
 3. Każdy fakt z sieci podaj z linkiem do strony, z której pochodzi, i z okresem ważności, jeśli jest; kwoty z dopiskiem
@@ -103,6 +104,22 @@ Pusta kolejka → `ZLECENIA: sprawdzone 0 · nowe 0 · bez zmian 0 · nieudane 0
 - **„wstrzymaj / zakończ / wznów ZC-n”** → Status.
 
 Przegląd nocny pokazuje zlecenia z zaznaczonym „Nowe” na stronie ☀️ Dziś (`przeglad-dnia`, krok 7a).
+
+## G. Wpis z Dziennika albo Skrzynki (`wpisy`, obszar „Zlecenie cykliczne”) – przebieg bez inwestora
+
+Tylko zapis do bazy: **nie szukaj w sieci i nie rób rozruchu** – przebieg Dziennika ma szeroki zapis do Notion, a obce
+strony czyta wyłącznie osobny krok zleceń z wąskimi narzędziami. W rozmowie z inwestorem obowiązuje sekcja F.
+
+- **Nowe zlecenie** („co noc szukaj…”, „pilnuj ceny…”, „daj znać, gdy…”, „dodaj zlecenie: …”): najpierw duplikat (widok
+  „🤖 Do sprawdzenia”, 2–3 słowa) – jest → potraktuj wpis jak dopisek. Nowy wiersz: krótki tytuł, treść strony = wpis
+  dosłownie, „Jak często” ze słów wpisu („co godzinę”, „co tydzień”; inaczej Co noc), „Do kiedy” – gdy padła data,
+  Status „Aktywne”. Rozruch zrobi najbliższy przebieg nocny. Ślad: `→ 🔁 Zlecenia: ZC-n (pierwsze sprawdzenie w nocy)`.
+- **Dopisek do istniejącego** („do zlecenia o … dodaj …”, „ZC-n: szukaj też w …”, nowy próg albo data): wstaw akapit
+  „<dd.mm> – <słowa inwestora>” tuż nad linią `---` (wcześniejszego tekstu inwestora nie zmieniaj). Najbliższy przebieg
+  zleceń zastosuje go (C.1). Nie wiadomo, którego zlecenia dotyczy → okienko ❓ z listą aktywnych.
+- **„wstrzymaj / zakończ / wznów …”** → Status; **„zlecenia przeczytane”, „odznacz ZC-n”** → odznacz „Nowe”.
+- Prośba jednorazowa („sprawdź, ile kosztuje X”, „zrób research”) to nie zlecenie → obszar Zakup albo Zadanie (🔎 Research).
+  Nie wiadomo, czy raz, czy cyklicznie → okienko ❓ z propozycją „co noc, do odwołania”.
 
 ## Granice
 

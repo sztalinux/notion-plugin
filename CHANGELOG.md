@@ -4,6 +4,15 @@ Od 15.10.2026 repo ma dwa pluginy – nagłówek wpisu: `## <plugin> [wersja] �
 Starsze wpisy `## [wersja]` dotyczą `dom-budowa`. Wersjonowanie semver osobno dla każdego pluginu:
 PATCH = poprawka treści, MINOR = nowa procedura/pole, MAJOR = zmiana struktury danych.
 
+## ja [1.29.1] – 2026-12-19
+
+- `zlecenia`, sekcja G: wpis z Dziennika, „📝 Wpisów” albo Skrzynki („co noc szukaj…”, „pilnuj ceny…”, „daj znać, gdy…”)
+  zakłada zlecenie w bazie bez szukania w sieci – rozruch robi najbliższy przebieg nocny; dopisek do istniejącego zlecenia
+  trafia nad linię `---` jego strony, a „wstrzymaj / zakończ / wznów” i „przeczytane” zmieniają pola. Zwykły przebieg (C.1)
+  traktuje dopiski inwestora w jego tekście jako wiążące.
+- `wpisy`: `zlecenia` na liście procedur obszarów (wiersz „Zlecenie cykliczne” w „🧭 Obszary Dziennika”); Skrzynka wymienia
+  zlecenie cykliczne wśród zapisów z telefonu.
+
 ## ja [1.29.0] – 2026-12-19
 
 - **Zlecenia cykliczne** (nowa procedura `zlecenia`): baza Notion „🔁 Zlecenia cykliczne” – inwestor wpisuje zwykłym

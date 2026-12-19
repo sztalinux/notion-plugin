@@ -80,8 +80,8 @@ wpisów inwestora – tylko dopisuj pod nimi i przenoś między strefami.
    w okienku pod tym wpisem („Dodać obszar »…« z rozpoznawaniem »…«, zapis do …?”; jak wpis jasny w części – wyżej); po zgodzie dodaj go (bez zmiany harnessu). Gdy nowy obszar wymaga
    własnej logiki, której nie da się opisać w polu „Jak zapisać” – zaproponuj pomysł (`rozwoj-harnessu`, C).
 5. **Jednoznaczny → wykonaj obszar:**
-   - Procedura = nazwa skilla (`budowa`, `emocje`, `zadania`, `dziecko`, `suple`, `rozwoj-harnessu`) → wczytaj ten skill
-     i wykonaj jego kroki dla wpisu (łącznie z duplikatami i polami). Dla `budowa` – sekcja „Luźny wpis z Dziennika”.
+   - Procedura = nazwa skilla (`budowa`, `emocje`, `zadania`, `dziecko`, `suple`, `rozwoj-harnessu`, `zlecenia`) → wczytaj ten skill
+     i wykonaj jego kroki dla wpisu (łącznie z duplikatami i polami). Dla `budowa` – sekcja „Luźny wpis z Dziennika”; dla `zlecenia` – sekcja G (sam zapis do bazy, bez szukania w sieci).
      Pola „Gdzie” i „Jak zapisać” z wiersza to **ustawienia inwestora nadrzędne wobec skilla** (np. inna sekcja, dodatkowe
      pole, inny format) – stosuj je, jeśli są czymś więcej niż odesłaniem do skilla.
    - Procedura = `ogólna` → zapisz według „Gdzie” i „Jak zapisać” z wiersza; najpierw szukaj duplikatu (2–3 słowa).

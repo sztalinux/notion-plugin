@@ -1,7 +1,7 @@
 # Skrzynka – zapisy z czatu, gdy Notion jest niedostępny
 
 **Kiedy:** w rozmowie nie ma narzędzi Notion (konektor wyłączony, „not connected”), a inwestor chce coś zapisać – wpis z budowy,
-notatkę, zadanie, emocję, sprawę dziecka, suplement, wiedzę, pomysł. Nie odmawiaj i nie odsyłaj „zapisz sam w Notion”: zapisz do
+notatkę, zadanie, emocję, sprawę dziecka, suplement, wiedzę, pomysł, zlecenie cykliczne („co noc szukaj…”). Nie odmawiaj i nie odsyłaj „zapisz sam w Notion”: zapisz do
 Skrzynki, a przebieg godzinowy na Macu przeniesie wpis do Notion (zwykle w ciągu godziny). Odczyty bez Notion: Baza wiedzy
 z indeksu, Notatnik i zadania z migawki (`dom-budowa`: `wiedza/references/indeks.md`, sekcja czatu).
 
