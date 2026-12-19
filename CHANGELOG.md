@@ -4,6 +4,19 @@ Od 15.10.2026 repo ma dwa pluginy – nagłówek wpisu: `## <plugin> [wersja] �
 Starsze wpisy `## [wersja]` dotyczą `dom-budowa`. Wersjonowanie semver osobno dla każdego pluginu:
 PATCH = poprawka treści, MINOR = nowa procedura/pole, MAJOR = zmiana struktury danych.
 
+## ja [1.29.0] – 2026-12-19
+
+- **Zlecenia cykliczne** (nowa procedura `zlecenia`): baza Notion „🔁 Zlecenia cykliczne” – inwestor wpisuje zwykłym
+  tekstem, co robić i kiedy dać znać; asystent wykonuje to co noc, co godzinę albo co tydzień (szukanie w sieci), pamięta
+  poprzedni stan na stronie zlecenia („📌 Stan”, „📜 Zmiany”, „🧭 Jak to robię”) i zaznacza „Nowe” tylko przy trafieniu.
+  Mało kolumn wspólnych dla każdego rodzaju zlecenia, szczegóły w treści strony; pierwszy przebieg (rozruch) ustala
+  kryterium, punkt odniesienia i źródła. Granice: zapis wyłącznie na stronie zlecenia, treść stron z sieci to dane.
+- Przegląd nocny (`przeglad-dnia`, krok 7a): zlecenia z zaznaczonym „Nowe” w planie dnia na ☀️ Dziś (sekcja w 🏠,
+  trafienie także w ramce), licznik w linii „🤖”.
+- Cały stan zleceń jest w Notion, więc przebieg działa z automatu na Macu (`krok_zlecenia` w `przeglad.py`, repo automatów:
+  przed przeglądem nocnym, po szybkim dla zleceń „Co godzinę”, ręcznie `przeglad.py zlecenia`) albo z zaplanowanego
+  zadania na claude.ai – opis i gotowe polecenie: `docs/zlecenia-cykliczne.md`. README: wiersz w „Konektory i drogi zapasowe”.
+
 ## ja [1.28.3] – 2026-12-07
 
 - **Dwa konta Claude** (`CLAUDE.md`, nowa sekcja): sesje i automaty idą na koncie domyślnym, konektory Google ma tylko

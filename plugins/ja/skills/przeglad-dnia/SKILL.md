@@ -166,9 +166,10 @@ zadanie prywatne z pustym Obszarem znaczy „Dom” i bez uzupełnienia trafiło
    Status „Pytania do mnie”, a we „Wpisach” pod 🔔 blok z kluczem `RES-n`, checkboxami i pytaniem (wzmianka strony; „zastosuję w nocnym przeglądzie”). Research nie podejmuje decyzji i nie
    zmienia statusów zakupów ani zadań. **Zabezpieczenie** (tylko wieczorem – szybki ma być tani): każdy blok 🔔 `RES-n`,
    którego research nie ma już Statusu „Pytania do mnie”, idzie do „Przetworzone” z dopiskiem „→ rozwiązane poza 🔔”.
+7a. **Zlecenia cykliczne** – jeden odczyt: widok „🆕 Nowe” bazy „🔁 Zlecenia cykliczne” (tryb view; ID w `ja/references/notion-mapa.md`). Zlecenia z zaznaczonym „Nowe” idą do planu (`references/uklad-wpisu.md`, D: sekcja „🔁 Zlecenia” w 🏠, trafienie 🎯 także do ramki), licznik „zlecenia: n nowe” – do linii „🤖”. Samych zleceń nie wykonuj i pola „Nowe” nie zmieniaj: wykonuje je osobny przebieg (`zlecenia`), odznacza inwestor.
 8. **Plan dnia na stronie ☀️ Dziś + historia** – **codziennie**, także w spokojny dzień; układ, zasady i szablon:
    `references/uklad-wpisu.md`, D. Najpierw nadpisz treść strony ☀️ Dziś (`416f5982-09e7-81b3-b96d-ddd19086bc5b`) planem na dzień
-   planu – ramka „najważniejsze” i zakładki 🧭 Przegląd · 🏗 Budowa (z kroku 3) · 🏠 Prywatne (kroki 6–7, 2a) · 💼 Praca · 📊 Wczoraj
+   planu – ramka „najważniejsze” i zakładki 🧭 Przegląd · 🏗 Budowa (z kroku 3) · 🏠 Prywatne (kroki 6–7a, 2a) · 💼 Praca · 📊 Wczoraj
    (kroki 1, 4, 5). Potem ta sama treść jako historia na górze „📆 Przeglądy dzienne” (`3faf5982-09e7-81df-a361-cc65fddb81f4`):
    zwijany nagłówek h2 „Plan dnia – <dzień tygodnia> <data planu>”, zakładki jako pogrubione etykiety (`uklad-wpisu.md`, C) –
    **wstawienie na początku strony bez jej odczytu** (strona jest długa; archiwum robi przegląd tygodnia).
@@ -179,7 +180,7 @@ zadanie prywatne z pustym Obszarem znaczy „Dom” i bez uzupełnienia trafiło
    edycję (`wpisy`, krok 7) zrób na końcu przebiegu, po kroku 8, gdy znasz już wszystkie liczby (kroki 3–5 doliczają
    ślad kroku 1 z tego przebiegu – na stronie jeszcze go nie ma; krok 3 dostaje listę wpisów budowy z kroku 1). Bloki 🔔 z kroków 2, 5, 5a–5b, 6, 7 (nowe i zmieniane) zapisz **jedną punktową edycją „Wpisów”** pod nagłówkiem 🔔 w tym samym momencie:
    ```
-   🤖 15.10 noc: dziś przetworzono 6 (budowa 3) · SP: 1 domknięte · zadania: 3 zamknięte, uzupełniono 2 · spójność: 1 nowa flaga · zakupy: 1 flaga, 2 daty · czeka na Ciebie 1 · komunikaty: 1 · research: 1 gotowy · rozkminki: 1 · jutro: 2 prywatne, 3 budowa → przeglądy
+   🤖 15.10 noc: dziś przetworzono 6 (budowa 3) · SP: 1 domknięte · zadania: 3 zamknięte, uzupełniono 2 · spójność: 1 nowa flaga · zakupy: 1 flaga, 2 daty · czeka na Ciebie 1 · komunikaty: 1 · research: 1 gotowy · zlecenia: 1 nowe · rozkminki: 1 · jutro: 2 prywatne, 3 budowa → przeglądy
    	- jutro: <sprawa – kto – kiedy>      ← max 3 punkty: najpierw prywatne, potem 1 najważniejszy budowy
    ```
 10. **Odpowiedź** (log zadania): linia „🤖” + lista zapisów (gdzie, link) i błędów.

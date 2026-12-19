@@ -83,12 +83,13 @@ w ciągu dnia (prośba „plan dnia”) = plan na dziś, z dopiskiem „(ręczne
 - Limity: ramka max 3 punkty; każda lista max 5, reszta „+k” z odesłaniem do zakładki; „Najbliższe 7 dni” max 4 na dzień,
   dni bez spraw pomiń. Pusta sekcja → pomiń; pusta zakładka → jedna linia („Nic na najbliższe dni.”).
 - Emocje i notatki o dziecku – tylko liczby; zadania dziecka nazwą (to zadania, nie notatki).
+- Zlecenia cykliczne (krok 7a): wiersze widoku „🆕 Nowe” – wzmianka strony zlecenia i jego pole Wynik, max 5; zostają w planie co dzień, dopóki inwestor nie odznaczy „Nowe” (to jego „przeczytane”). Brak wierszy → sekcji nie ma.
 - Weekend (dzień planu sob./nd. – przebieg nocny w sobotę i niedzielę o 2:00): **pracy nie rób** – bez odczytów Jiry, pliku pracy i WORK,
   zakładki 💼 nie ma, w 🧭 nic z pracy. Plan na poniedziałek (przebieg nocny w poniedziałek o 2:00) – pełna zakładka, „Wczoraj” = piątek.
 - Informacje techniczne (nieudany odczyt) – tylko kursywą na końcu zakładki 📊.
 
 **Ramka – co do niej trafia (max 3, w tej kolejności):** krok bez odwrotu albo bramka w dniu planu · sprawa z godziną w dniu
-planu · zamówienie z terminem ⏰ w dniu planu · zadanie z Deadline ❗ po terminie albo na dzień planu · inne zadanie z When = dzień planu. Nic → „Spokojny
+planu · zamówienie z terminem ⏰ w dniu planu · zadanie z Deadline ❗ po terminie albo na dzień planu · inne zadanie z When = dzień planu · zlecenie cykliczne z nowym trafieniem 🎯 (jedno, najnowsze). Nic → „Spokojny
 dzień – nic pilnego.”
 
 **Szablon** (przykłady zmyślone; `<…>` – wzmianki). Każda sekcja = pogrubiony akapit i punkty pod nim (sekcja B) – w każdej zakładce, nigdy jedna linia z kilkoma sekcjami:
@@ -165,6 +166,10 @@ Prywatne
 **Gotowe do przeczytania**
 
 - <RES-n> – rekomendacja w jednym zdaniu
+
+**🔁 Zlecenia – nowe**
+
+- <ZC-n: zlecenie> – 🎯 <pole Wynik>
 
 Po dacie orientacyjnej: 4 (najstarsze: <zadanie>)
 </tab>
