@@ -35,7 +35,7 @@ Bez tej kontroli takie wpisy lądowały w TASKS zamiast na listach i stronach os
    | Deadline | ☑ tylko przy terminie twardym – sekcja „Termin twardy czy orientacyjny”; inaczej puste |
    | Status | z terminem lub „na dniach” → TO DO; „kiedyś” → SOMEDAY (zakup i link do produktu → baza Zakupy, nie zadanie) |
    | Priority | domyślnie Medium; „pilne”, „koniecznie” → High; drobiazg → Low |
-   | Kategoria | Zakup (tylko zadanie dołożone do pozycji Zakupów, sekcja niżej) / Zdrowie / Nauka / Inne |
+   | Kategoria | Zakup (tylko zadanie dołożone do pozycji Zakupów, sekcja niżej) / Zdrowie / Nauka / Wesele (sekcja „Zakładka tymczasowa”) / Inne |
    | Kto | Ja; ktoś inny ma coś zrobić → jego rola opisowo w Desc, Kto = Inny, Status WAITING |
    | Desc | jedno zdanie (skąd, po co); linki, listy, szczegóły – w treści strony |
 3. Termin względny bez daty wpisu (np. „w piątek” w wpisie bez @today) → licz od daty przetwarzania, bez pytania
@@ -96,10 +96,23 @@ Obszary (nadrzędny wobec poniższego opisu pól), **nie jako zadanie** – list
 ## C. Odczyt
 
 Strona ✅ Zadania ma zakładki: 📅 Dziś i tydzień (wszystkie obszary; widoki „📅 Dziś” – po terminie i na dziś, „🗓 Tydzień (7 dni)”),
-🛒 Zakupy, 🏠 Prywatne, 🏗 Budowa, 👪 Dziecko (praca – baza 🔨 TASKS na 💼 WORK). „Co mam dziś / w tym tygodniu” → widoki „📅 Dziś” i „🗓 Tydzień (7 dni)”;
+🛒 Zakupy, 🏠 Prywatne, 🏗 Budowa, 👪 Dziecko, 💍 Wesele (tymczasowa – sekcja niżej; praca – baza 🔨 TASKS na 💼 WORK). „Co mam dziś / w tym tygodniu” → widoki „📅 Dziś” i „🗓 Tydzień (7 dni)”;
 jutro → „📅 Jutro – wszystko”; sprawy jednego obszaru → widok jego zakładki (ID: `ja/references/notion-mapa.md`).
 Pokaż w tabeli: zadanie | obszar | termin | status; zadania po terminie (tylko z Deadline ☑ – sekcja niżej) osobno na górze,
 orientacyjne po dacie w zwykłej kolejności. SOMEDAY pokazuj tylko licznikiem, chyba że pyta o nie wprost.
+
+## Zakładka tymczasowa: 💍 Wesele
+
+Od 20.12.2026 strona ✅ Zadania ma zakładkę 💍 Wesele – widok TASKS z filtrem Kategoria = Wesele i Obszar = Prywatne,
+bez zakończonych (ID w `ja/references/notion-mapa.md`). Zadanie dotyczące przygotowań do wesela (wpis albo rozmowa mówi
+o weselu wprost: sala, goście, zaproszenia, strój, „na wesele”) → sekcja A z Kategoria = Wesele i **Obszar = Prywatne**
+– także gdy dotyczy dziecka, bo zakładka filtruje po obu polach; zadanie zostaje wtedy widoczne również w 🏠 Prywatne
+i w planie dnia. Rzecz do kupienia na wesele → 🛒 Zakupy jak zwykle (sekcja „Zakupy”); dołożone zadanie „Kupić X” dostaje
+Kategorię Wesele zamiast Zakup. Nie da się ocenić, czy sprawa dotyczy wesela → zwykłe zadanie prywatne, bez pytania.
+
+Zakładka jest tymczasowa. „Usuń zakładkę wesele” → potwierdź, potem: usuń zakładkę z bloku zakładek (punktowo – `ja`,
+zasady 8 i 10), otwartym zadaniom ustaw Kategorię Inne albo zamknij je według słów inwestora, usuń opcję „Wesele” z pola
+Kategoria i tę sekcję z wzmiankami w sekcjach A, C i D oraz w mapie (`rozwoj-harnessu`, B).
 
 ## Termin twardy czy orientacyjny (pole Deadline)
 
@@ -132,7 +145,7 @@ Puste Obszar znaczy w starych wierszach Dom, więc zadanie prywatne z pustym Obs
 | Obszar | **Dom** – gdy Kategoria jest budowlana (Media, Kredyt, Czyszczenie działki, Stan zero, SSO, Ogrodzenie, Teren, Przygotowanie do budowy, Wiata kontener, Projektowanie, Zakup działki, Ogród). **Prywatne** – Kategoria Zdrowie lub Nauka. Inaczej z nazwy i opisu, tylko gdy jednoznaczne (dziecko, zwykła sprawa prywatna); wątpliwość → „❓”. **Sprawa z pracy** → Obszar „Praca” (pusty znaczy Dom – zadanie wpadłoby do budowy) i jeden blok 🔔 z kluczem stałym `praca-<8 pierwszych znaków ID wiersza>` (wiersz z Obszarem nie jest już luką – pytanie nie wraca): to-do „Przenieść do 🔨 TASKS (WORK)?” – ☑ = nowy wiersz w 🔨 TASKS (Name, When, Status, Priority, Desc jak w sekcji A), a wiersz TASKS → ARCHIVED z dopiskiem w treści „przeniesione do WORK: <wzmianka>” |
 | Kto | Ja – chyba że Status WAITING albo nazwa lub opis wskazuje kogoś innego (wtedy 🔔 `luki-zadan-<dd.mm>`) |
 | Priority | Medium |
-| Kategoria | Obszar inny niż Dom: z nazwy (Zakup, Zdrowie, Nauka), niejasne → Inne. Obszar Dom zostaw (kategorię nadają `notatka` i `harmonogram`) |
+| Kategoria | Obszar inny niż Dom: z nazwy (Zakup, Zdrowie, Nauka, Wesele – sekcja „Zakładka tymczasowa”), niejasne → Inne. Obszar Dom zostaw (kategorię nadają `notatka` i `harmonogram`) |
 | Desc | jedno zdanie z treści strony, gdy ją ma; pusta strona → zostaw puste |
 
 Status, When, Name i Deadline zostają – to decyzje inwestora. Termin wynikający z nazwy

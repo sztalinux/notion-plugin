@@ -4,6 +4,13 @@ Od 15.10.2026 repo ma dwa pluginy – nagłówek wpisu: `## <plugin> [wersja] �
 Starsze wpisy `## [wersja]` dotyczą `dom-budowa`. Wersjonowanie semver osobno dla każdego pluginu:
 PATCH = poprawka treści, MINOR = nowa procedura/pole, MAJOR = zmiana struktury danych.
 
+## ja [1.29.2] – 2026-12-20
+
+- `zadania`: tymczasowa zakładka 💍 Wesele na stronie ✅ Zadania (widok TASKS: Kategoria = Wesele i Obszar = Prywatne).
+  Zadanie o przygotowaniach do wesela dostaje Kategorię Wesele i Obszar Prywatne, więc trafia do zakładki samo – także
+  z wpisów rozkładanych przez automat; uzupełnianie luk (sekcja D) zna nową kategorię. Sekcja „Zakładka tymczasowa”
+  opisuje też, jak ją usunąć po weselu. Mapa Notion: nowy widok i opcja pola Kategoria.
+
 ## ja [1.29.1] – 2026-12-19
 
 - `zlecenia`, sekcja G: wpis z Dziennika, „📝 Wpisów” albo Skrzynki („co noc szukaj…”, „pilnuj ceny…”, „daj znać, gdy…”)
